@@ -1,0 +1,93 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Which Photon version?",
+        "description": "Photon has two generations. Pick the one your project lives on.",
+        "menu_options": {
+          "beta": "Photon Beta 2.0 (app.beta.photon.codes, project API key pho_sk_…)",
+          "stable": "Photon Stable / Spectrum (app.photon.codes, project ID + secret)"
+        }
+      },
+      "beta": {
+        "title": "Photon Beta 2.0",
+        "description": "Find the project ID (pho_prj_…) in the project's Settings and create an API key (pho_sk_…) on its API keys page with project:read, project:write and platforms:read.",
+        "data": {
+          "project_id": "Project ID",
+          "api_key": "API key"
+        }
+      },
+      "stable": {
+        "title": "Photon Stable (Spectrum)",
+        "description": "Use the project ID and project secret from your Photon (Spectrum) dashboard. iMessage must be enabled on the project.",
+        "data": {
+          "project_id": "Project ID",
+          "api_key": "Project secret"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Photon credentials expired",
+        "description": "Enter a new API key / secret for project {project_id}.",
+        "data": {
+          "api_key": "API key / secret"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Photon rejected these credentials.",
+      "cannot_connect": "Cannot reach Photon.",
+      "no_line": "This project has no iMessage line.",
+      "api_error": "Photon returned an error; check the logs.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This Photon project is already set up.",
+      "reauth_successful": "Credentials updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Default recipients",
+        "description": "One phone number (international format, e.g. +33612345678) or Apple ID email per line. Each one gets its own notify entity.",
+        "data": {
+          "recipients": "Recipients"
+        }
+      }
+    },
+    "error": {
+      "invalid_recipient": "Each recipient must be an international phone number (+33…) or an email."
+    }
+  },
+  "entity": {
+    "notify": {
+      "recipient": {
+        "name": "iMessage {recipient}"
+      }
+    }
+  },
+  "services": {
+    "send_message": {
+      "name": "Send iMessage",
+      "description": "Sends an iMessage through Photon.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Photon account",
+          "description": "Which Photon account to send from. Optional when only one is set up."
+        },
+        "to": {
+          "name": "To",
+          "description": "Phone numbers in international format (+33612345678) or Apple ID emails."
+        },
+        "message": {
+          "name": "Message",
+          "description": "Text of the iMessage."
+        },
+        "title": {
+          "name": "Title",
+          "description": "Optional first line, above the message."
+        }
+      }
+    }
+  }
+}

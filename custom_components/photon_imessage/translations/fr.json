@@ -1,0 +1,93 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Quelle version de Photon ?",
+        "description": "Photon existe en deux générations. Choisis celle de ton projet.",
+        "menu_options": {
+          "beta": "Photon Beta 2.0 (app.beta.photon.codes, clé API projet pho_sk_…)",
+          "stable": "Photon Stable / Spectrum (app.photon.codes, ID projet + secret)"
+        }
+      },
+      "beta": {
+        "title": "Photon Beta 2.0",
+        "description": "L'ID projet (pho_prj_…) est dans les Settings du projet. Crée une clé API (pho_sk_…) dans la page API keys avec project:read, project:write et platforms:read.",
+        "data": {
+          "project_id": "ID du projet",
+          "api_key": "Clé API"
+        }
+      },
+      "stable": {
+        "title": "Photon Stable (Spectrum)",
+        "description": "Utilise l'ID projet et le secret projet de ton tableau de bord Photon (Spectrum). iMessage doit être activé sur le projet.",
+        "data": {
+          "project_id": "ID du projet",
+          "api_key": "Secret du projet"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Identifiants Photon expirés",
+        "description": "Entre une nouvelle clé API / un nouveau secret pour le projet {project_id}.",
+        "data": {
+          "api_key": "Clé API / secret"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Photon a refusé ces identifiants.",
+      "cannot_connect": "Impossible de joindre Photon.",
+      "no_line": "Ce projet n'a aucune ligne iMessage.",
+      "api_error": "Photon a renvoyé une erreur, regarde les logs.",
+      "unknown": "Erreur inattendue."
+    },
+    "abort": {
+      "already_configured": "Ce projet Photon est déjà configuré.",
+      "reauth_successful": "Identifiants mis à jour."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Destinataires par défaut",
+        "description": "Un numéro (format international, ex. +33612345678) ou un e-mail Apple ID par ligne. Chacun aura sa propre entité de notification.",
+        "data": {
+          "recipients": "Destinataires"
+        }
+      }
+    },
+    "error": {
+      "invalid_recipient": "Chaque destinataire doit être un numéro international (+33…) ou un e-mail."
+    }
+  },
+  "entity": {
+    "notify": {
+      "recipient": {
+        "name": "iMessage {recipient}"
+      }
+    }
+  },
+  "services": {
+    "send_message": {
+      "name": "Envoyer un iMessage",
+      "description": "Envoie un iMessage via Photon.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Compte Photon",
+          "description": "Le compte Photon à utiliser. Facultatif s'il n'y en a qu'un."
+        },
+        "to": {
+          "name": "Destinataires",
+          "description": "Numéros au format international (+33612345678) ou e-mails Apple ID."
+        },
+        "message": {
+          "name": "Message",
+          "description": "Texte de l'iMessage."
+        },
+        "title": {
+          "name": "Titre",
+          "description": "Première ligne facultative, au-dessus du message."
+        }
+      }
+    }
+  }
+}

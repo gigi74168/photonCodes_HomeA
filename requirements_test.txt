@@ -1,0 +1,2 @@
+pytest-homeassistant-custom-component
+grpcio>=1.60.0

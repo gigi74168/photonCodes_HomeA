@@ -1,0 +1,14 @@
+{
+  "entity": {
+    "notify": {
+      "recipient": {
+        "default": "mdi:message-text"
+      }
+    }
+  },
+  "services": {
+    "send_message": {
+      "service": "mdi:message-arrow-right"
+    }
+  }
+}

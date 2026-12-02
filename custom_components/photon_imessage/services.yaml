@@ -1,0 +1,24 @@
+send_message:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: photon_imessage
+    to:
+      required: true
+      example: "+33612345678"
+      selector:
+        text:
+          multiple: true
+    message:
+      required: true
+      example: "La porte du garage est ouverte 🚪"
+      selector:
+        text:
+          multiline: true
+    title:
+      required: false
+      example: "Maison"
+      selector:
+        text:
