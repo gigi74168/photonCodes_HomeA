@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 256" width="1180" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5B6CFF"/>
+      <stop offset="1" stop-color="#9B4DFF"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE27A"/>
+      <stop offset="1" stop-color="#FFB547"/>
+    </linearGradient>
+  </defs>
+  <g transform="scale(0.5)">
+    <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
+    <path d="M256 104c-98 0-172 62-172 140 0 44 23 82 60 108-4 26-16 50-34 70 34-2 66-14 90-34 18 4 36 6 56 6 98 0 172-62 172-150S354 104 256 104z" fill="#FFFFFF"/>
+    <path d="M256 166l-86 72h24v80h44v-50h36v50h44v-80h24z" fill="url(#bg)"/>
+    <path d="M392 92l12 30 30 12-30 12-12 30-12-30-30-12 30-12z" fill="url(#spark)"/>
+  </g>
+  <text x="290" y="150" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="104" font-weight="700" fill="TEXTCOLOR">Photon <tspan fill="#7A5CFF">iMessage</tspan></text>
+</svg>

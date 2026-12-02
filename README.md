@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.png">
+    <img src="docs/brand/logo.png" alt="Photon iMessage" width="420">
+  </picture>
+</p>
+
 # Photon iMessage pour Home Assistant
 
 Intégration Home Assistant (custom component, installable avec HACS) pour **envoyer des iMessages** via [Photon](https://photon.codes), avec ta clé API.
@@ -12,6 +19,18 @@ Elle marche avec **les deux versions de Photon** :
 | Lignes | ligne partagée (assignment) ou ligne dédiée | mode partagé ou ligne dédiée |
 
 Uniquement l'envoi d'iMessages (texte). Pas de réception, pas de SMS/WhatsApp/etc.
+
+## Aperçu
+
+| Choix de la version | Clé API |
+|---|---|
+| ![Choix de la version de Photon](docs/screenshots/01-choix-version.png) | ![Formulaire Photon Beta 2.0](docs/screenshots/02-identifiants-beta.png) |
+| **Destinataires par défaut** | **Appareil et entités notify** |
+| ![Options : destinataires](docs/screenshots/04-destinataires.png) | ![Appareil avec ses notificateurs](docs/screenshots/05-appareil.png) |
+| **Action « Envoyer un iMessage »** | **Réponse de l'action** |
+| ![Action dans les outils de développement](docs/screenshots/06-action.png) | ![Réponse avec l'identifiant du message](docs/screenshots/07-action-reponse.png) |
+
+<sub>Captures faites sur Home Assistant 2026.11.3, avec des identifiants et des numéros fictifs.</sub>
 
 ## Installation
 
@@ -30,6 +49,8 @@ Copie `custom_components/photon_imessage` dans le dossier `config/custom_compone
 - **Stable** : ID du projet + secret du projet. iMessage doit être activé sur le projet.
 
 Les identifiants sont vérifiés tout de suite. S'ils sont révoqués plus tard, Home Assistant te redemandera une nouvelle clé.
+
+<img src="docs/screenshots/03-succes.png" alt="Configuration réussie" width="600">
 
 ### Destinataires par défaut (facultatif)
 *Configurer* sur l'intégration → un numéro au format international (`+33612345678`) ou un e-mail Apple ID par ligne. Chaque destinataire devient une entité `notify.*` utilisable avec l'action standard `notify.send_message`.
@@ -78,6 +99,9 @@ data:
 - **Stable en mode partagé** : messages directs uniquement (pas de groupes).
 - Le texte est envoyé tel quel (texte brut, pas de Markdown).
 - La version Stable a besoin de `grpcio` (installé automatiquement par Home Assistant).
+
+## Logo
+Le logo (bulle de message + maison + étincelle) est fourni dans `custom_components/photon_imessage/brand/`. Home Assistant 2026.x l'affiche tout seul dans la liste des intégrations et sur la page de l'appareil. Les sources vectorielles sont dans `docs/brand/`.
 
 ## Développement
 ```bash
