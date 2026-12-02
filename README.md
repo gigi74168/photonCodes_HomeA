@@ -114,3 +114,6 @@ Les tests lancent un faux serveur REST (Beta) et un vrai serveur gRPC local (Sta
 - Docs Photon : https://photon.codes/docs/beta/get-started/introduction, https://photon.codes/docs/beta/api-reference/messages/send-a-message
 - Client officiel Beta : [`@photon-ai/api`](https://www.npmjs.com/package/@photon-ai/api) et l'intégration de référence [`@photon-ai/openclaw`](https://www.npmjs.com/package/@photon-ai/openclaw)
 - Stable : [`spectrum-ts`](https://github.com/photon-hq/spectrum-ts) / [`@spectrum-ts/imessage`](https://www.npmjs.com/package/@spectrum-ts/imessage) et les protos de [`@photon-ai/advanced-imessage`](https://www.npmjs.com/package/@photon-ai/advanced-imessage)
+
+## Licence
+MIT, voir [LICENSE](LICENSE).
