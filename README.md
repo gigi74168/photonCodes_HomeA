@@ -49,6 +49,21 @@ data:
 ```
 L'action peut renvoyer les identifiants des messages (`response_variable`).
 
+> ⚠️ Le bloc ci-dessus est **une étape**, pas un script entier. Si tu le colles tel quel dans l'éditeur YAML d'un **script**, Home Assistant affiche `Message malformed: not a valid option at 'action'`. Un script complet ressemble à ça :
+>
+> ```yaml
+> alias: Test iMessage
+> sequence:
+>   - action: photon_imessage.send_message
+>     data:
+>       to:
+>         - "+33612345678"
+>       message: "1212 test"
+> mode: single
+> ```
+>
+> Dans une automatisation, l'étape va sous `actions:`. Pour un test rapide, colle juste l'étape dans *Outils de développement → Actions* (mode YAML).
+
 ### Entité notify
 ```yaml
 action: notify.send_message
